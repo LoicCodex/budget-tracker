@@ -36,12 +36,38 @@ def show_total(expenses):
     print(f"Total: €{total:.2f} ({len(expenses)} expenses)")
 
 
-def main():
-    expenses = load_expenses()
-    expenses.append(ask_expense())
-    save_expenses(expenses)
+def total_by_category(expenses):
+    totals = {}
+    for e in expenses:
+        totals[e["category"]] = totals.get(e["category"], 0) + e["amount"]
+    return totals
+
+
+def show_summary(expenses):
+    if not expenses:
+        print("No expenses recorded.")
+        return
+    print("\nTotal by category:")
+    for category, total in sorted(total_by_category(expenses).items()):
+        print(f"  {category}: €{total:.2f}")
     show_total(expenses)
 
 
-if __name__ == "__main__":
-    main()
+def main():
+    expenses = load_expenses()
+    while True:
+        print("\n1. Add an expense")
+        print("2. See the summary")
+        print("3. Quit")
+        choice = input("Your choice: ").strip()
+        if choice == "1":
+            expenses.append(ask_expense())
+            save_expenses(expenses)
+            print("Expense saved.")
+        elif choice == "2":
+            show_summary(expenses)
+        elif choice == "3":
+            print("See you soon!")
+            break
+        else:
+            print("Invalid choice.")
