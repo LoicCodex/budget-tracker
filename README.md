@@ -18,6 +18,13 @@ cd budget-tracker
 python main.py
 ```
 
+To launch the web interface:
+
+```
+pip install -r requirements.txt
+python -m streamlit run app.py
+```
+
 ## What this project taught me
 
 - The basics of Python: functions, loops, dictionaries
